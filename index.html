@@ -1,0 +1,1303 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nina Ecom Center - Executive Demo</title>
+  <style>
+    :root {
+      --primary: #185FA5;
+      --primary-deep: #0D3762;
+      --primary-soft: #EAF3FB;
+      --secondary: #FFB84D;
+      --secondary-soft: #FFF1D8;
+      --success: #2E7D32;
+      --success-soft: #E9F5EA;
+      --danger: #B42318;
+      --danger-soft: #FDECEC;
+      --warning: #B35B00;
+      --bg: #F7F7F5;
+      --surface: #FFFFFF;
+      --ink: #142033;
+      --muted: #657186;
+      --line: #E2E7EF;
+      --shadow: 0 22px 70px rgba(18, 32, 51, 0.11);
+      --radius: 8px;
+      --font-ui: "DM Sans", Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "DM Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-ui);
+      letter-spacing: 0;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        linear-gradient(180deg, rgba(24, 95, 165, 0.08), transparent 330px),
+        var(--bg);
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .app {
+      width: min(100%, 1440px);
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .topbar {
+      align-items: center;
+      display: grid;
+      gap: 18px;
+      grid-template-columns: 1fr auto;
+      margin-bottom: 22px;
+    }
+
+    .brand-lockup {
+      align-items: center;
+      display: flex;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .mark {
+      align-items: center;
+      background: var(--primary);
+      border-radius: 8px;
+      box-shadow: 0 16px 32px rgba(24, 95, 165, 0.22);
+      color: white;
+      display: grid;
+      flex: 0 0 auto;
+      font: 700 18px/1 var(--font-mono);
+      height: 46px;
+      justify-content: center;
+      width: 46px;
+    }
+
+    .eyebrow {
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0;
+      margin: 0 0 4px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: clamp(28px, 4vw, 52px);
+      line-height: 1.02;
+      margin: 0;
+      max-width: 980px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.5;
+      margin: 8px 0 0;
+      max-width: 820px;
+    }
+
+    .period-card {
+      background: rgba(255, 255, 255, 0.84);
+      border: 1px solid rgba(226, 231, 239, 0.8);
+      border-radius: var(--radius);
+      box-shadow: 0 12px 38px rgba(18, 32, 51, 0.08);
+      min-width: 230px;
+      padding: 14px;
+    }
+
+    .period-label {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .period-value {
+      align-items: center;
+      display: flex;
+      gap: 8px;
+      justify-content: space-between;
+    }
+
+    .period-value strong {
+      font-size: 16px;
+    }
+
+    .pill {
+      align-items: center;
+      border-radius: 999px;
+      display: inline-flex;
+      font-size: 12px;
+      font-weight: 800;
+      gap: 6px;
+      padding: 6px 9px;
+      white-space: nowrap;
+    }
+
+    .pill.good {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .pill.warn {
+      background: var(--secondary-soft);
+      color: var(--warning);
+    }
+
+    .pill.info {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .toolbar {
+      align-items: center;
+      display: grid;
+      gap: 12px;
+      grid-template-columns: minmax(220px, 1fr) 180px 180px;
+      margin: 24px 0 14px;
+    }
+
+    .control {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      color: var(--ink);
+      min-height: 44px;
+      padding: 0 13px;
+      width: 100%;
+    }
+
+    .control:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(24, 95, 165, 0.12);
+      outline: none;
+    }
+
+    .tabs {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      padding: 6px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .tab {
+      align-items: center;
+      background: transparent;
+      border: 0;
+      border-radius: 7px;
+      color: var(--muted);
+      display: flex;
+      flex: 0 0 auto;
+      font-size: 14px;
+      font-weight: 800;
+      min-height: 38px;
+      padding: 0 14px;
+      white-space: nowrap;
+    }
+
+    .tab.active {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 8px 18px rgba(24, 95, 165, 0.2);
+    }
+
+    .main-grid {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      margin-top: 16px;
+    }
+
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 12px 34px rgba(18, 32, 51, 0.06);
+      grid-column: span 3;
+      min-height: 138px;
+      padding: 18px;
+    }
+
+    .kpi-top {
+      align-items: center;
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .kpi-label {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .kpi-icon {
+      align-items: center;
+      background: var(--primary-soft);
+      border-radius: 8px;
+      color: var(--primary);
+      display: grid;
+      height: 34px;
+      justify-content: center;
+      width: 34px;
+    }
+
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-size: clamp(24px, 2.8vw, 34px);
+      font-weight: 800;
+      letter-spacing: 0;
+      line-height: 1.08;
+      margin-bottom: 8px;
+      overflow-wrap: anywhere;
+    }
+
+    .kpi-note {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 12px 34px rgba(18, 32, 51, 0.06);
+      grid-column: span 6;
+      min-width: 0;
+      padding: 18px;
+    }
+
+    .panel.wide {
+      grid-column: span 8;
+    }
+
+    .panel.side {
+      grid-column: span 4;
+    }
+
+    .panel.full {
+      grid-column: 1 / -1;
+    }
+
+    .panel-head {
+      align-items: flex-start;
+      display: flex;
+      gap: 16px;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      font-size: 18px;
+      line-height: 1.25;
+      margin: 0;
+    }
+
+    .panel-copy {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+      margin: 5px 0 0;
+    }
+
+    .chart {
+      min-height: 260px;
+      position: relative;
+    }
+
+    .bar-chart {
+      align-items: end;
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      gap: 12px;
+      grid-template-columns: repeat(var(--items), minmax(28px, 1fr));
+      height: 244px;
+      padding: 14px 8px 0;
+    }
+
+    .bar-item {
+      align-items: center;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      height: 100%;
+      justify-content: end;
+      min-width: 0;
+    }
+
+    .bar-track {
+      align-items: end;
+      display: flex;
+      gap: 4px;
+      height: 190px;
+      width: 100%;
+    }
+
+    .bar {
+      background: var(--primary);
+      border-radius: 7px 7px 0 0;
+      flex: 1;
+      min-height: 7px;
+      transition: height 0.25s ease;
+    }
+
+    .bar.alt {
+      background: var(--secondary);
+    }
+
+    .bar-label {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      max-width: 100%;
+      overflow: hidden;
+      text-align: center;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .line-chart svg {
+      display: block;
+      height: 260px;
+      overflow: visible;
+      width: 100%;
+    }
+
+    .axis-label {
+      fill: var(--muted);
+      font: 700 11px var(--font-ui);
+    }
+
+    .donut-layout {
+      align-items: center;
+      display: grid;
+      gap: 18px;
+      grid-template-columns: 190px 1fr;
+      min-height: 260px;
+    }
+
+    .donut {
+      --a: 55;
+      --b: 30;
+      aspect-ratio: 1;
+      background:
+        conic-gradient(var(--primary) 0 calc(var(--a) * 1%), var(--secondary) 0 calc((var(--a) + var(--b)) * 1%), var(--success) 0 100%);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      width: 190px;
+    }
+
+    .donut::after {
+      background: var(--surface);
+      border-radius: 50%;
+      content: "";
+      height: 112px;
+      width: 112px;
+    }
+
+    .legend {
+      display: grid;
+      gap: 11px;
+    }
+
+    .legend-row {
+      align-items: center;
+      display: grid;
+      gap: 10px;
+      grid-template-columns: 10px 1fr auto;
+      min-width: 0;
+    }
+
+    .dot {
+      border-radius: 50%;
+      height: 10px;
+      width: 10px;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-weight: 800;
+    }
+
+    .table-wrap {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: auto;
+    }
+
+    table {
+      border-collapse: collapse;
+      min-width: 860px;
+      width: 100%;
+    }
+
+    th,
+    td {
+      border-bottom: 1px solid var(--line);
+      padding: 13px 14px;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    th {
+      background: #FBFCFE;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 900;
+      position: sticky;
+      top: 0;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    th.sortable {
+      cursor: pointer;
+    }
+
+    td {
+      font-size: 14px;
+    }
+
+    tbody tr {
+      transition: background 0.18s ease;
+    }
+
+    tbody tr:hover {
+      background: var(--primary-soft);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .name-cell {
+      align-items: center;
+      display: flex;
+      gap: 10px;
+      min-width: 190px;
+    }
+
+    .avatar {
+      align-items: center;
+      background: var(--primary-deep);
+      border-radius: 8px;
+      color: white;
+      display: grid;
+      flex: 0 0 auto;
+      font: 800 12px/1 var(--font-mono);
+      height: 34px;
+      justify-content: center;
+      width: 34px;
+    }
+
+    .subtext {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 3px;
+    }
+
+    .insight-list,
+    .ai-list {
+      display: grid;
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+    }
+
+    .insight,
+    .ai-card,
+    .live-card,
+    .sku-card {
+      background: #FBFCFE;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      list-style: none;
+      padding: 14px;
+    }
+
+    .insight strong,
+    .ai-card strong {
+      display: block;
+      font-size: 14px;
+      line-height: 1.35;
+      margin-bottom: 5px;
+    }
+
+    .insight p,
+    .ai-card p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+      margin: 0;
+    }
+
+    .card-grid {
+      display: grid;
+      gap: 14px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .live-card,
+    .sku-card {
+      display: grid;
+      gap: 13px;
+    }
+
+    .card-title {
+      align-items: start;
+      display: flex;
+      gap: 10px;
+      justify-content: space-between;
+    }
+
+    .metric-row {
+      display: grid;
+      gap: 10px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .metric-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 10px;
+    }
+
+    .metric-box span {
+      color: var(--muted);
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .metric-box strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+
+    .progress {
+      background: #E9EEF5;
+      border-radius: 999px;
+      height: 8px;
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .progress i {
+      background: var(--primary);
+      border-radius: inherit;
+      display: block;
+      height: 100%;
+      width: var(--value);
+    }
+
+    .profit-grid {
+      display: grid;
+      gap: 14px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .profit-card {
+      background: #FBFCFE;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .profit-card span {
+      color: var(--muted);
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .profit-card strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: clamp(20px, 2vw, 28px);
+      margin-bottom: 9px;
+    }
+
+    .empty-state {
+      color: var(--muted);
+      font-size: 14px;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .mobile-only {
+      display: none;
+    }
+
+    @media (max-width: 980px) {
+      .app {
+        padding: 18px;
+      }
+
+      .topbar,
+      .toolbar {
+        grid-template-columns: 1fr;
+      }
+
+      .period-card {
+        min-width: 0;
+      }
+
+      .kpi {
+        grid-column: span 6;
+      }
+
+      .panel,
+      .panel.wide,
+      .panel.side {
+        grid-column: 1 / -1;
+      }
+
+      .card-grid,
+      .profit-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 620px) {
+      .app {
+        padding: 14px;
+      }
+
+      .brand-lockup {
+        align-items: flex-start;
+      }
+
+      .mark {
+        height: 40px;
+        width: 40px;
+      }
+
+      .subtitle {
+        font-size: 14px;
+      }
+
+      .tabs {
+        margin-left: -14px;
+        margin-right: -14px;
+        border-left: 0;
+        border-radius: 0;
+        border-right: 0;
+      }
+
+      .tab {
+        font-size: 13px;
+        padding: 0 11px;
+      }
+
+      .main-grid {
+        gap: 12px;
+      }
+
+      .kpi,
+      .panel,
+      .panel.wide,
+      .panel.side,
+      .panel.full {
+        grid-column: 1 / -1;
+      }
+
+      .kpi {
+        min-height: 118px;
+        padding: 15px;
+      }
+
+      .panel {
+        padding: 15px;
+      }
+
+      .panel-head {
+        display: block;
+      }
+
+      .card-grid,
+      .profit-grid,
+      .metric-row,
+      .donut-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .donut {
+        margin: 0 auto;
+        width: 170px;
+      }
+
+      .bar-chart {
+        gap: 8px;
+        height: 220px;
+        overflow-x: auto;
+      }
+
+      .bar-label {
+        font-size: 11px;
+      }
+
+      .desktop-only {
+        display: none;
+      }
+
+      .mobile-only {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <div class="brand-lockup">
+          <div class="mark">NEC</div>
+          <div>
+            <p class="eyebrow">Nina Ecom Center</p>
+            <h1>Trung tâm điều hành tăng trưởng E-commerce</h1>
+            <p class="subtitle">Dashboard demo dành cho CEO/CMO: hợp nhất hiệu suất Brand, Creator/KOL/KOC, Livestream, SKU, phí sàn và đề xuất hành động bằng AI.</p>
+          </div>
+        </div>
+      </div>
+      <aside class="period-card" aria-label="Kỳ báo cáo">
+        <div class="period-label">Kỳ báo cáo</div>
+        <div class="period-value">
+          <strong>Tháng 05/2026</strong>
+          <span class="pill good">+18,4%</span>
+        </div>
+      </aside>
+    </header>
+
+    <section class="toolbar" aria-label="Bộ lọc dữ liệu">
+      <input id="searchInput" class="control" type="search" placeholder="Tìm brand, creator, SKU, phiên live...">
+      <select id="platformFilter" class="control" aria-label="Lọc sàn">
+        <option value="all">Tất cả sàn</option>
+        <option value="TikTok Shop">TikTok Shop</option>
+        <option value="Shopee">Shopee</option>
+        <option value="Lazada">Lazada</option>
+      </select>
+      <select id="categoryFilter" class="control" aria-label="Lọc ngành hàng">
+        <option value="all">Tất cả ngành hàng</option>
+      </select>
+    </section>
+
+    <nav id="tabs" class="tabs" aria-label="Điều hướng module"></nav>
+    <section id="content" class="main-grid" aria-live="polite"></section>
+  </main>
+
+  <script>
+    const tabs = [
+      { id: "overview", label: "Tổng quan" },
+      { id: "creators", label: "Creator/KOL/KOC" },
+      { id: "livestream", label: "Livestream" },
+      { id: "skus", label: "Sản phẩm/SKU" },
+      { id: "profit", label: "Lợi nhuận & phí sàn" },
+      { id: "ai", label: "AI đề xuất hành động" }
+    ];
+
+    const data = {
+      brands: [
+        { name: "Mỹ Phẩm Cocoon", category: "Beauty", platform: "TikTok Shop", gmv: 4850000000, orders: 42600, conversion: 6.8, fee: 10.2, roi: 4.6, growth: 22, margin: 31 },
+        { name: "Thời Trang Coolmate", category: "Fashion", platform: "Shopee", gmv: 3920000000, orders: 31800, conversion: 5.4, fee: 8.8, roi: 3.9, growth: 14, margin: 28 },
+        { name: "Đồ Gia Dụng Sunhouse", category: "Home", platform: "TikTok Shop", gmv: 2760000000, orders: 18400, conversion: 4.9, fee: 9.7, roi: 3.2, growth: 9, margin: 24 },
+        { name: "Hasaki Beauty", category: "Beauty", platform: "Shopee", gmv: 3340000000, orders: 36900, conversion: 6.1, fee: 9.1, roi: 4.1, growth: 17, margin: 27 },
+        { name: "Biti's Hunter", category: "Fashion", platform: "Lazada", gmv: 1980000000, orders: 11900, conversion: 3.8, fee: 7.9, roi: 2.8, growth: 6, margin: 22 },
+        { name: "Anessa Việt Nam", category: "Beauty", platform: "TikTok Shop", gmv: 2540000000, orders: 20500, conversion: 5.9, fee: 10.7, roi: 3.7, growth: 19, margin: 29 }
+      ],
+      creators: [
+        { name: "KOC Hà Linh", type: "KOC", category: "Beauty", platform: "TikTok Shop", followers: 2100000, views: 18600000, orders: 15200, gmv: 1420000000, conversion: 7.4, roi: 5.2, score: 94 },
+        { name: "KOL Phạm Thoại", type: "KOL", category: "Fashion", platform: "Shopee", followers: 1900000, views: 12100000, orders: 8400, gmv: 920000000, conversion: 5.6, roi: 3.7, score: 87 },
+        { name: "Beauty Blogger Mai", type: "Creator", category: "Beauty", platform: "TikTok Shop", followers: 620000, views: 7100000, orders: 6900, gmv: 610000000, conversion: 6.9, roi: 4.4, score: 82 },
+        { name: "Reviewer Minh", type: "KOC", category: "Home", platform: "TikTok Shop", followers: 480000, views: 5200000, orders: 3900, gmv: 520000000, conversion: 4.8, roi: 3.1, score: 76 },
+        { name: "Mẹ Bỉm Trang", type: "Creator", category: "Mom & Baby", platform: "Shopee", followers: 350000, views: 4200000, orders: 3100, gmv: 390000000, conversion: 4.2, roi: 2.9, score: 71 },
+        { name: "Chef Huyền Home", type: "KOC", category: "Home", platform: "Lazada", followers: 280000, views: 3600000, orders: 2500, gmv: 310000000, conversion: 3.9, roi: 2.5, score: 66 }
+      ],
+      lives: [
+        { title: "Mega Live 5.5 Beauty", creator: "KOC Hà Linh", brand: "Mỹ Phẩm Cocoon", category: "Beauty", platform: "TikTok Shop", type: "Mega", viewers: 1280000, gmv: 1180000000, orders: 9600, conversion: 7.6, roi: 5.5, fee: 10.4 },
+        { title: "Daily Live Coolmate", creator: "KOL Phạm Thoại", brand: "Thời Trang Coolmate", category: "Fashion", platform: "Shopee", type: "Daily", viewers: 420000, gmv: 360000000, orders: 3100, conversion: 5.1, roi: 3.2, fee: 8.6 },
+        { title: "Home Upgrade Live", creator: "Reviewer Minh", brand: "Đồ Gia Dụng Sunhouse", category: "Home", platform: "TikTok Shop", type: "Daily", viewers: 310000, gmv: 280000000, orders: 1700, conversion: 4.6, roi: 2.9, fee: 9.8 },
+        { title: "Hasaki Flash Deal", creator: "Beauty Blogger Mai", brand: "Hasaki Beauty", category: "Beauty", platform: "Shopee", type: "Mega", viewers: 760000, gmv: 640000000, orders: 7200, conversion: 6.7, roi: 4.3, fee: 9.2 },
+        { title: "Bếp Việt tiện nghi", creator: "Chef Huyền Home", brand: "Đồ Gia Dụng Sunhouse", category: "Home", platform: "Lazada", type: "Daily", viewers: 240000, gmv: 190000000, orders: 1200, conversion: 3.8, roi: 2.4, fee: 7.7 }
+      ],
+      skus: [
+        { sku: "COCOON-SERUM-B5", name: "Serum bí đao B5", brand: "Mỹ Phẩm Cocoon", category: "Beauty", platform: "TikTok Shop", price: 289000, sold: 12800, gmv: 3699000000, conversion: 7.2, roi: 5.1, fee: 10.2, stock: 78 },
+        { sku: "COOL-TEE-AIR", name: "Áo thun AirCool", brand: "Thời Trang Coolmate", category: "Fashion", platform: "Shopee", price: 199000, sold: 16200, gmv: 3224000000, conversion: 5.6, roi: 3.8, fee: 8.8, stock: 62 },
+        { sku: "SUN-AIRFRY-6L", name: "Nồi chiên không dầu 6L", brand: "Đồ Gia Dụng Sunhouse", category: "Home", platform: "TikTok Shop", price: 1290000, sold: 1900, gmv: 2451000000, conversion: 4.4, roi: 3.1, fee: 9.6, stock: 42 },
+        { sku: "HASA-SUN50", name: "Kem chống nắng SPF50", brand: "Hasaki Beauty", category: "Beauty", platform: "Shopee", price: 249000, sold: 9700, gmv: 2415000000, conversion: 6.3, roi: 4.2, fee: 9.1, stock: 71 },
+        { sku: "BITIS-HUNTER-X", name: "Giày Hunter X", brand: "Biti's Hunter", category: "Fashion", platform: "Lazada", price: 899000, sold: 1700, gmv: 1528000000, conversion: 3.7, roi: 2.7, fee: 7.9, stock: 34 },
+        { sku: "ANESSA-MILK", name: "Sữa chống nắng Anessa", brand: "Anessa Việt Nam", category: "Beauty", platform: "TikTok Shop", price: 685000, sold: 3300, gmv: 2261000000, conversion: 5.9, roi: 3.6, fee: 10.8, stock: 55 }
+      ],
+      months: [
+        { label: "T1", tiktok: 6.1, shopee: 4.7 },
+        { label: "T2", tiktok: 6.8, shopee: 5.2 },
+        { label: "T3", tiktok: 7.4, shopee: 5.8 },
+        { label: "T4", tiktok: 8.1, shopee: 6.2 },
+        { label: "T5", tiktok: 9.7, shopee: 7.1 },
+        { label: "T6", tiktok: 10.4, shopee: 7.9 }
+      ]
+    };
+
+    const state = {
+      activeTab: "overview",
+      query: "",
+      platform: "all",
+      category: "all",
+      sortKey: "gmv",
+      sortDir: "desc"
+    };
+
+    const content = document.querySelector("#content");
+    const searchInput = document.querySelector("#searchInput");
+    const platformFilter = document.querySelector("#platformFilter");
+    const categoryFilter = document.querySelector("#categoryFilter");
+
+    const formatVnd = (value) => new Intl.NumberFormat("vi-VN", {
+      style: "currency",
+      currency: "VND",
+      maximumFractionDigits: 0
+    }).format(value);
+
+    const compactVnd = (value) => `${(value / 1000000000).toLocaleString("vi-VN", { maximumFractionDigits: 1 })} tỷ`;
+    const compactNumber = (value) => new Intl.NumberFormat("vi-VN", { notation: "compact", maximumFractionDigits: 1 }).format(value);
+    const pct = (value) => `${value.toLocaleString("vi-VN", { maximumFractionDigits: 1 })}%`;
+    const sum = (items, key) => items.reduce((total, item) => total + item[key], 0);
+    const avg = (items, key) => items.length ? sum(items, key) / items.length : 0;
+
+    function matchesFilters(item) {
+      const haystack = Object.values(item).join(" ").toLowerCase();
+      const queryMatch = !state.query || haystack.includes(state.query.toLowerCase());
+      const platformMatch = state.platform === "all" || item.platform === state.platform;
+      const categoryMatch = state.category === "all" || item.category === state.category;
+      return queryMatch && platformMatch && categoryMatch;
+    }
+
+    function getActiveDataset() {
+      if (state.activeTab === "creators") return data.creators.filter(matchesFilters);
+      if (state.activeTab === "livestream") return data.lives.filter(matchesFilters);
+      if (state.activeTab === "skus") return data.skus.filter(matchesFilters);
+      if (state.activeTab === "profit") return data.brands.filter(matchesFilters);
+      return data.brands.filter(matchesFilters);
+    }
+
+    function allFilteredRecords() {
+      return [...data.brands, ...data.creators, ...data.lives, ...data.skus].filter(matchesFilters);
+    }
+
+    function initials(name) {
+      return name.split(" ").slice(-2).map(part => part[0]).join("").toUpperCase();
+    }
+
+    function badge(label, tone = "info") {
+      return `<span class="pill ${tone}">${label}</span>`;
+    }
+
+    function kpi(label, value, note, icon = "◆") {
+      return `
+        <article class="kpi">
+          <div class="kpi-top">
+            <span class="kpi-label">${label}</span>
+            <span class="kpi-icon">${icon}</span>
+          </div>
+          <div class="kpi-value">${value}</div>
+          <div class="kpi-note">${note}</div>
+        </article>
+      `;
+    }
+
+    function sortItems(items, fallbackKey = "gmv") {
+      const key = state.sortKey || fallbackKey;
+      return [...items].sort((a, b) => {
+        const left = a[key] ?? "";
+        const right = b[key] ?? "";
+        const result = typeof left === "number" && typeof right === "number"
+          ? left - right
+          : String(left).localeCompare(String(right), "vi");
+        return state.sortDir === "asc" ? result : -result;
+      });
+    }
+
+    function sortableHeader(label, key) {
+      const arrow = state.sortKey === key ? (state.sortDir === "asc" ? " ↑" : " ↓") : "";
+      return `<th class="sortable" data-sort="${key}">${label}${arrow}</th>`;
+    }
+
+    function table(headers, rows, emptyText) {
+      if (!rows.length) {
+        return `<div class="table-wrap"><div class="empty-state">${emptyText}</div></div>`;
+      }
+      return `
+        <div class="table-wrap">
+          <table>
+            <thead><tr>${headers.join("")}</tr></thead>
+            <tbody>${rows.join("")}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function barChart(items, primaryKey, secondaryKey, labels = ["TikTok", "Shopee"]) {
+      if (!items.length) {
+        return `<div class="empty-state">Không có dữ liệu phù hợp với bộ lọc.</div>`;
+      }
+      const maxValue = Math.max(...items.flatMap(item => [item[primaryKey], item[secondaryKey] || 0]));
+      return `
+        <div class="bar-chart" style="--items:${items.length}">
+          ${items.map(item => `
+            <div class="bar-item" title="${item.label}">
+              <div class="bar-track">
+                <i class="bar" style="height:${Math.max(5, item[primaryKey] / maxValue * 100)}%" aria-label="${labels[0]} ${item[primaryKey]}"></i>
+                ${secondaryKey ? `<i class="bar alt" style="height:${Math.max(5, item[secondaryKey] / maxValue * 100)}%" aria-label="${labels[1]} ${item[secondaryKey]}"></i>` : ""}
+              </div>
+              <span class="bar-label">${item.label}</span>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    // Vẽ line chart bằng SVG thuần để app chạy offline, không phụ thuộc thư viện bên ngoài.
+    function lineChart(items, key) {
+      const width = 640;
+      const height = 260;
+      const padding = 34;
+      const maxValue = Math.max(...items.map(item => item[key])) * 1.12;
+      const points = items.map((item, index) => {
+        const x = padding + index * ((width - padding * 2) / (items.length - 1));
+        const y = height - padding - (item[key] / maxValue) * (height - padding * 2);
+        return { x, y, label: item.label, value: item[key] };
+      });
+      const path = points.map((point, index) => `${index === 0 ? "M" : "L"} ${point.x} ${point.y}`).join(" ");
+      const area = `${path} L ${points.at(-1).x} ${height - padding} L ${points[0].x} ${height - padding} Z`;
+      return `
+        <div class="line-chart chart">
+          <svg viewBox="0 0 ${width} ${height}" role="img" aria-label="Biểu đồ tăng trưởng GMV">
+            <defs>
+              <linearGradient id="areaFill" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0%" stop-color="#185FA5" stop-opacity="0.24"></stop>
+                <stop offset="100%" stop-color="#185FA5" stop-opacity="0.02"></stop>
+              </linearGradient>
+            </defs>
+            <path d="${area}" fill="url(#areaFill)"></path>
+            <path d="${path}" fill="none" stroke="#185FA5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+            ${points.map(point => `<circle cx="${point.x}" cy="${point.y}" r="5" fill="#FFB84D" stroke="#fff" stroke-width="3"></circle>`).join("")}
+            ${points.map(point => `<text class="axis-label" x="${point.x}" y="${height - 8}" text-anchor="middle">${point.label}</text>`).join("")}
+          </svg>
+        </div>
+      `;
+    }
+
+    function donutChart() {
+      const filtered = allFilteredRecords();
+      const grouped = filtered.reduce((map, item) => {
+        map[item.platform] = (map[item.platform] || 0) + (item.gmv || 0);
+        return map;
+      }, {});
+      const total = Object.values(grouped).reduce((a, b) => a + b, 0) || 1;
+      const tiktok = ((grouped["TikTok Shop"] || 0) / total) * 100;
+      const shopee = ((grouped.Shopee || 0) / total) * 100;
+      const lazada = 100 - tiktok - shopee;
+      return `
+        <div class="donut-layout">
+          <div class="donut" style="--a:${tiktok};--b:${shopee}" aria-label="Cơ cấu GMV theo sàn"></div>
+          <div class="legend">
+            <div class="legend-row"><span class="dot" style="background:var(--primary)"></span><span>TikTok Shop</span><strong class="mono">${pct(tiktok)}</strong></div>
+            <div class="legend-row"><span class="dot" style="background:var(--secondary)"></span><span>Shopee</span><strong class="mono">${pct(shopee)}</strong></div>
+            <div class="legend-row"><span class="dot" style="background:var(--success)"></span><span>Lazada</span><strong class="mono">${pct(lazada)}</strong></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function overview() {
+      const records = allFilteredRecords();
+      const brands = data.brands.filter(matchesFilters);
+      const gmv = sum(records, "gmv");
+      const orders = sum(records, "orders") + sum(data.skus.filter(matchesFilters), "sold");
+      const conversion = avg(records.filter(item => item.conversion), "conversion");
+      const roi = avg(records.filter(item => item.roi), "roi");
+      const rows = sortItems(brands).map(brand => `
+        <tr>
+          <td><div class="name-cell"><span class="avatar">${initials(brand.name)}</span><div><strong>${brand.name}</strong><div class="subtext">${brand.category}</div></div></div></td>
+          <td>${brand.platform}</td>
+          <td class="mono">${formatVnd(brand.gmv)}</td>
+          <td class="mono">${brand.orders.toLocaleString("vi-VN")}</td>
+          <td class="mono">${pct(brand.conversion)}</td>
+          <td class="mono">${brand.roi.toFixed(1)}x</td>
+          <td>${badge(`+${brand.growth}%`, brand.growth >= 15 ? "good" : "warn")}</td>
+        </tr>
+      `);
+      return `
+        ${kpi("GMV hợp nhất", compactVnd(gmv), "Tổng GMV từ Brand, Creator, Live và SKU", "₫")}
+        ${kpi("Đơn hàng", orders.toLocaleString("vi-VN"), "Tổng đơn hàng và sản phẩm bán ra", "□")}
+        ${kpi("Conversion Rate", pct(conversion), "Tỷ lệ chuyển đổi trung bình toàn hệ", "%")}
+        ${kpi("ROI Marketing", `${roi.toFixed(1)}x`, "Lợi nhuận trên chi phí campaign", "↗")}
+        <section class="panel wide">
+          <div class="panel-head"><div><h2>GMV theo tháng</h2><p class="panel-copy">Xu hướng doanh thu theo hai sàn chủ lực.</p></div>${badge("Executive view", "info")}</div>
+          ${lineChart(data.months, "tiktok")}
+        </section>
+        <section class="panel side">
+          <div class="panel-head"><div><h2>Cơ cấu GMV theo sàn</h2><p class="panel-copy">Tỷ trọng đóng góp sau khi áp dụng bộ lọc.</p></div></div>
+          ${donutChart()}
+        </section>
+        <section class="panel full">
+          <div class="panel-head"><div><h2>Brand Performance</h2><p class="panel-copy">Bấm tiêu đề cột để sắp xếp nhanh theo chỉ số.</p></div></div>
+          ${table([
+            sortableHeader("Brand", "name"),
+            sortableHeader("Sàn", "platform"),
+            sortableHeader("GMV", "gmv"),
+            sortableHeader("Đơn", "orders"),
+            sortableHeader("CR", "conversion"),
+            sortableHeader("ROI", "roi"),
+            sortableHeader("Tăng trưởng", "growth")
+          ], rows, "Không có brand phù hợp với bộ lọc.")}
+        </section>
+      `;
+    }
+
+    function creators() {
+      const items = sortItems(data.creators.filter(matchesFilters), "score");
+      const gmv = sum(items, "gmv");
+      return `
+        ${kpi("Creator hoạt động", items.length.toLocaleString("vi-VN"), "KOL/KOC/Creator có dữ liệu tháng này", "◎")}
+        ${kpi("GMV qua Creator", compactVnd(gmv), "Đóng góp trực tiếp từ affiliate và live", "₫")}
+        ${kpi("Views", compactNumber(sum(items, "views")), "Lượt xem có gắn tracking", "◌")}
+        ${kpi("ROI TB", `${avg(items, "roi").toFixed(1)}x`, "Hiệu quả đầu tư creator", "↗")}
+        <section class="panel wide">
+          <div class="panel-head"><div><h2>Xếp hạng Creator</h2><p class="panel-copy">Điểm tổng hợp từ GMV, conversion, views và ROI.</p></div></div>
+          ${barChart(items.map(item => ({ label: item.name, score: item.score })), "score")}
+        </section>
+        <section class="panel side">
+          <div class="panel-head"><div><h2>Tín hiệu nổi bật</h2><p class="panel-copy">Ưu tiên hành động cho team Creator.</p></div></div>
+          <ul class="insight-list">
+            <li class="insight"><strong>KOC Hà Linh vượt chuẩn ROI</strong><p>Tăng ngân sách affiliate Beauty thêm 20% cho SKU margin trên 30%.</p></li>
+            <li class="insight"><strong>Home category cần creator mới</strong><p>Conversion thấp hơn Beauty 2,1 điểm phần trăm, nên test 3 KOC review gia dụng.</p></li>
+            <li class="insight"><strong>Shopee giữ vai trò ổn định</strong><p>Creator Fashion có đơn đều nhưng cần bundle để nâng AOV.</p></li>
+          </ul>
+        </section>
+        <section class="panel full">
+          <div class="panel-head"><div><h2>Bảng Creator/KOL/KOC</h2><p class="panel-copy">Theo dõi hiệu suất thương mại và độ phù hợp ngành hàng.</p></div></div>
+          ${table([
+            sortableHeader("Creator", "name"),
+            sortableHeader("Loại", "type"),
+            sortableHeader("Ngành", "category"),
+            sortableHeader("Sàn", "platform"),
+            sortableHeader("Views", "views"),
+            sortableHeader("GMV", "gmv"),
+            sortableHeader("CR", "conversion"),
+            sortableHeader("ROI", "roi")
+          ], items.map(item => `
+            <tr>
+              <td><div class="name-cell"><span class="avatar">${initials(item.name)}</span><div><strong>${item.name}</strong><div class="subtext">${compactNumber(item.followers)} followers</div></div></div></td>
+              <td>${badge(item.type, item.type === "KOC" ? "good" : "info")}</td>
+              <td>${item.category}</td>
+              <td>${item.platform}</td>
+              <td class="mono">${compactNumber(item.views)}</td>
+              <td class="mono">${formatVnd(item.gmv)}</td>
+              <td class="mono">${pct(item.conversion)}</td>
+              <td class="mono">${item.roi.toFixed(1)}x</td>
+            </tr>
+          `), "Không có creator phù hợp với bộ lọc.")}
+        </section>
+      `;
+    }
+
+    function livestream() {
+      const items = data.lives.filter(matchesFilters);
+      return `
+        ${kpi("Phiên live", items.length.toLocaleString("vi-VN"), "Daily và Mega live trong kỳ", "▣")}
+        ${kpi("GMV Livestream", compactVnd(sum(items, "gmv")), "Doanh thu ghi nhận từ live", "₫")}
+        ${kpi("Người xem", compactNumber(sum(items, "viewers")), "Tổng lượt xem live", "◌")}
+        ${kpi("CR Live TB", pct(avg(items, "conversion")), "Tỷ lệ chuyển đổi phiên live", "%")}
+        <section class="panel full">
+          <div class="panel-head"><div><h2>Lịch hiệu suất Livestream</h2><p class="panel-copy">Ưu tiên đọc nhanh theo GMV, conversion, ROI và phí sàn.</p></div></div>
+          <div class="card-grid">
+            ${items.map(item => `
+              <article class="live-card">
+                <div class="card-title">
+                  <div><strong>${item.title}</strong><div class="subtext">${item.creator} · ${item.brand}</div></div>
+                  ${badge(item.type, item.type === "Mega" ? "warn" : "info")}
+                </div>
+                <div class="metric-row">
+                  <div class="metric-box"><span>GMV</span><strong>${compactVnd(item.gmv)}</strong></div>
+                  <div class="metric-box"><span>Views</span><strong>${compactNumber(item.viewers)}</strong></div>
+                  <div class="metric-box"><span>CR</span><strong>${pct(item.conversion)}</strong></div>
+                  <div class="metric-box"><span>ROI</span><strong>${item.roi.toFixed(1)}x</strong></div>
+                </div>
+                <div><div class="subtext">Hiệu suất so với mục tiêu</div><div class="progress"><i style="--value:${Math.min(100, item.roi / 5.5 * 100)}%"></i></div></div>
+              </article>
+            `).join("") || `<div class="empty-state">Không có phiên live phù hợp với bộ lọc.</div>`}
+          </div>
+        </section>
+      `;
+    }
+
+    function skus() {
+      const items = sortItems(data.skus.filter(matchesFilters), "gmv");
+      return `
+        ${kpi("SKU đang bán", items.length.toLocaleString("vi-VN"), "Sản phẩm có doanh thu trong kỳ", "▦")}
+        ${kpi("GMV SKU", compactVnd(sum(items, "gmv")), "Doanh thu theo SKU", "₫")}
+        ${kpi("Số lượng bán", sum(items, "sold").toLocaleString("vi-VN"), "Sản phẩm đã bán", "□")}
+        ${kpi("Tồn kho TB", pct(avg(items, "stock")), "Mức tồn kho khả dụng", "%")}
+        <section class="panel full">
+          <div class="panel-head"><div><h2>Danh mục SKU trọng điểm</h2><p class="panel-copy">Theo dõi SKU tạo GMV cao và rủi ro tồn kho.</p></div></div>
+          <div class="card-grid">
+            ${items.map(item => `
+              <article class="sku-card">
+                <div class="card-title">
+                  <div><strong>${item.name}</strong><div class="subtext">${item.sku} · ${item.brand}</div></div>
+                  ${badge(item.category, "info")}
+                </div>
+                <div class="metric-row">
+                  <div class="metric-box"><span>Giá bán</span><strong>${formatVnd(item.price)}</strong></div>
+                  <div class="metric-box"><span>Đã bán</span><strong>${item.sold.toLocaleString("vi-VN")}</strong></div>
+                  <div class="metric-box"><span>GMV</span><strong>${compactVnd(item.gmv)}</strong></div>
+                  <div class="metric-box"><span>CR</span><strong>${pct(item.conversion)}</strong></div>
+                </div>
+                <div><div class="subtext">Tồn kho khả dụng</div><div class="progress"><i style="--value:${item.stock}%"></i></div></div>
+              </article>
+            `).join("") || `<div class="empty-state">Không có SKU phù hợp với bộ lọc.</div>`}
+          </div>
+        </section>
+      `;
+    }
+
+    function profit() {
+      const items = sortItems(data.brands.filter(matchesFilters), "margin");
+      const gmv = sum(items, "gmv");
+      const platformFees = items.reduce((total, item) => total + item.gmv * item.fee / 100, 0);
+      const grossProfit = items.reduce((total, item) => total + item.gmv * item.margin / 100, 0);
+      const netProfit = grossProfit - platformFees;
+      return `
+        <section class="panel full">
+          <div class="panel-head"><div><h2>Lợi nhuận & phí sàn</h2><p class="panel-copy">Mô phỏng P&L cấp điều hành theo GMV, biên lợi nhuận và platform fee.</p></div></div>
+          <div class="profit-grid">
+            <div class="profit-card"><span>GMV</span><strong>${compactVnd(gmv)}</strong>${badge("Doanh thu gộp", "info")}</div>
+            <div class="profit-card"><span>Lợi nhuận gộp</span><strong>${compactVnd(grossProfit)}</strong>${badge(`Margin ${pct(avg(items, "margin"))}`, "good")}</div>
+            <div class="profit-card"><span>Phí sàn</span><strong>${compactVnd(platformFees)}</strong>${badge(`Fee ${pct(avg(items, "fee"))}`, "warn")}</div>
+            <div class="profit-card"><span>Lợi nhuận ròng</span><strong>${compactVnd(netProfit)}</strong>${badge("Sau phí sàn", netProfit > 0 ? "good" : "warn")}</div>
+          </div>
+        </section>
+        <section class="panel wide">
+          <div class="panel-head"><div><h2>So sánh phí sàn theo Brand</h2><p class="panel-copy">Các brand có fee cao cần tối ưu voucher, affiliate và mix sàn.</p></div></div>
+          ${barChart(items.map(item => ({ label: item.name, fee: item.fee, margin: item.margin })), "fee", "margin", ["Fee", "Margin"])}
+        </section>
+        <section class="panel side">
+          <div class="panel-head"><div><h2>Nhận định tài chính</h2><p class="panel-copy">Điểm cần C-level chú ý trong tuần tới.</p></div></div>
+          <ul class="insight-list">
+            <li class="insight"><strong>TikTok Shop tăng GMV nhưng fee cao</strong><p>Ưu tiên SKU margin trên 28% cho Mega Live để bảo vệ lợi nhuận ròng.</p></li>
+            <li class="insight"><strong>Fashion có ROI ổn định</strong><p>Shopee phù hợp giữ nhịp doanh số, cần bundle để tăng giá trị đơn.</p></li>
+            <li class="insight"><strong>Lazada thấp phí hơn</strong><p>Dùng cho SKU gia dụng giá trị cao, tránh phụ thuộc một sàn.</p></li>
+          </ul>
+        </section>
+      `;
+    }
+
+    function ai() {
+      const records = allFilteredRecords();
+      const topBrand = [...data.brands].sort((a, b) => b.roi - a.roi)[0];
+      const highFee = [...data.brands].sort((a, b) => b.fee - a.fee)[0];
+      return `
+        ${kpi("Cơ hội GMV", compactVnd(sum(records, "gmv") * 0.12), "Ước tính uplift nếu triển khai 4 hành động ưu tiên", "↗")}
+        ${kpi("Rủi ro phí sàn", compactVnd(highFee.gmv * highFee.fee / 100), `${highFee.name} có fee cao nhất`, "△")}
+        ${kpi("Brand nên scale", topBrand.name, `ROI ${topBrand.roi.toFixed(1)}x · tăng trưởng +${topBrand.growth}%`, "◎")}
+        ${kpi("SKU cần bảo vệ", "3 SKU", "Tồn kho dưới 55% trong nhóm GMV cao", "▦")}
+        <section class="panel full">
+          <div class="panel-head"><div><h2>AI đề xuất hành động</h2><p class="panel-copy">Danh sách hành động ưu tiên cho CEO/CMO dựa trên mock data tháng này.</p></div>${badge("Mô phỏng AI", "info")}</div>
+          <div class="ai-list">
+            <article class="ai-card"><strong>1. Tăng ngân sách Mega Live Beauty thêm 20%</strong><p>KOC Hà Linh và Beauty Blogger Mai đang có ROI trên 4x, conversion cao hơn trung bình 1,5 điểm. Nên ưu tiên Cocoon, Hasaki và Anessa.</p></article>
+            <article class="ai-card"><strong>2. Chuyển SKU phí cao sang bundle margin tốt</strong><p>Các SKU Beauty trên TikTok Shop chịu phí sàn trên 10%. Ghép combo serum + chống nắng để tăng AOV và hấp thụ phí.</p></article>
+            <article class="ai-card"><strong>3. Bổ sung 3 KOC ngành Home trước chiến dịch cuối tháng</strong><p>Sunhouse có GMV tốt nhưng conversion livestream thấp hơn Beauty. Cần thêm creator review thực tế để tăng niềm tin mua hàng.</p></article>
+            <article class="ai-card"><strong>4. Thiết lập cảnh báo tồn kho cho SKU top GMV</strong><p>Nồi chiên 6L và Hunter X có tồn kho dưới ngưỡng an toàn. Nếu chạy livestream mà chưa bổ sung kho, GMV có thể bị mất trong giờ cao điểm.</p></article>
+            <article class="ai-card"><strong>5. Giữ Shopee làm kênh ổn định, TikTok Shop làm kênh tăng trưởng</strong><p>Shopee có phí thấp và đơn đều; TikTok Shop tạo tăng trưởng nhanh nhưng cần kiểm soát fee, voucher và creator commission.</p></article>
+          </div>
+        </section>
+      `;
+    }
+
+    const renderers = { overview, creators, livestream, skus, profit, ai };
+
+    function renderTabs() {
+      document.querySelector("#tabs").innerHTML = tabs.map(tab => `
+        <button class="tab ${state.activeTab === tab.id ? "active" : ""}" data-tab="${tab.id}" type="button">${tab.label}</button>
+      `).join("");
+    }
+
+    function populateCategories() {
+      const categories = [...new Set([...data.brands, ...data.creators, ...data.lives, ...data.skus].map(item => item.category))].sort((a, b) => a.localeCompare(b, "vi"));
+      categoryFilter.innerHTML = `<option value="all">Tất cả ngành hàng</option>${categories.map(category => `<option value="${category}">${category}</option>`).join("")}`;
+    }
+
+    function render() {
+      renderTabs();
+      content.innerHTML = renderers[state.activeTab]();
+      content.querySelectorAll("[data-sort]").forEach(header => {
+        header.addEventListener("click", () => {
+          const key = header.dataset.sort;
+          state.sortDir = state.sortKey === key && state.sortDir === "desc" ? "asc" : "desc";
+          state.sortKey = key;
+          render();
+        });
+      });
+    }
+
+    document.querySelector("#tabs").addEventListener("click", (event) => {
+      const button = event.target.closest("[data-tab]");
+      if (!button) return;
+      state.activeTab = button.dataset.tab;
+      state.sortKey = state.activeTab === "creators" ? "score" : "gmv";
+      state.sortDir = "desc";
+      render();
+    });
+
+    searchInput.addEventListener("input", (event) => {
+      state.query = event.target.value.trim();
+      render();
+    });
+
+    platformFilter.addEventListener("change", (event) => {
+      state.platform = event.target.value;
+      render();
+    });
+
+    categoryFilter.addEventListener("change", (event) => {
+      state.category = event.target.value;
+      render();
+    });
+
+    populateCategories();
+    render();
+  </script>
+</body>
+</html>
