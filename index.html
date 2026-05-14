@@ -454,6 +454,105 @@
       white-space: nowrap;
     }
 
+    /* Stacked horizontal bar dùng cho phân bổ ngân sách quảng cáo theo kênh.
+       Mỗi hàng = 1 brand; các segment được set width inline theo phần trăm. */
+    .ad-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .ad-stack-row {
+      display: grid;
+      gap: 6px;
+    }
+
+    .ad-stack-head {
+      align-items: center;
+      display: flex;
+      gap: 10px;
+      justify-content: space-between;
+    }
+
+    .ad-stack-name {
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .ad-stack-total {
+      color: var(--primary-deep);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .ad-stack-track {
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      display: flex;
+      height: 18px;
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .ad-stack-seg {
+      height: 100%;
+      transition: width 0.25s ease;
+    }
+
+    .ad-stack-seg:hover {
+      filter: brightness(1.08);
+    }
+
+    .ad-stack-meta {
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      font-size: 12px;
+      gap: 12px;
+    }
+
+    .ad-stack-meta strong {
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-weight: 800;
+    }
+
+    .channel-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 18px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--line);
+    }
+
+    .channel-legend .legend-row {
+      align-items: center;
+      display: flex;
+      font-size: 12px;
+      gap: 8px;
+    }
+
+    .delta-up {
+      color: var(--danger);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .delta-down {
+      color: var(--success);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
     .line-chart svg {
       background:
         linear-gradient(to top, rgba(226, 231, 239, 0.72) 1px, transparent 1px) 0 32px / 100% 42px,
@@ -1166,13 +1265,27 @@
     ];
 
     const data = {
+      // Mỗi brand bổ sung khối adSpend (shopAds + affiliateAds + videoAds + searchAds), impressions, clicks và prevAdSpend (kỳ trước) để tính tăng/giảm ngân sách.
+      // ROAS, CIR, CAC, CTR sẽ được tính động trong enrichBrand() để luôn nhất quán với GMV/orders.
       brands: [
-        { name: "Mỹ Phẩm Cocoon", category: "Beauty", platform: "TikTok Shop", gmv: 4850000000, orders: 42600, conversion: 6.8, fee: 10.2, roi: 4.6, growth: 22, margin: 31 },
-        { name: "Thời Trang Coolmate", category: "Fashion", platform: "Shopee", gmv: 3920000000, orders: 31800, conversion: 5.4, fee: 8.8, roi: 3.9, growth: 14, margin: 28 },
-        { name: "Đồ Gia Dụng Sunhouse", category: "Home", platform: "TikTok Shop", gmv: 2760000000, orders: 18400, conversion: 4.9, fee: 9.7, roi: 3.2, growth: 9, margin: 24 },
-        { name: "Hasaki Beauty", category: "Beauty", platform: "Shopee", gmv: 3340000000, orders: 36900, conversion: 6.1, fee: 9.1, roi: 4.1, growth: 17, margin: 27 },
-        { name: "Biti's Hunter", category: "Fashion", platform: "Lazada", gmv: 1980000000, orders: 11900, conversion: 3.8, fee: 7.9, roi: 2.8, growth: 6, margin: 22 },
-        { name: "Anessa Việt Nam", category: "Beauty", platform: "TikTok Shop", gmv: 2540000000, orders: 20500, conversion: 5.9, fee: 10.7, roi: 3.7, growth: 19, margin: 29 }
+        { name: "Mỹ Phẩm Cocoon", category: "Beauty", platform: "TikTok Shop", gmv: 4850000000, orders: 42600, conversion: 6.8, fee: 10.2, roi: 4.6, growth: 22, margin: 31,
+          shopAds: 260000000, affiliateAds: 130000000, videoAds: 80000000, searchAds: 40000000,
+          impressions: 14200000, clicks: 582000, prevAdSpend: 430000000 },
+        { name: "Thời Trang Coolmate", category: "Fashion", platform: "Shopee", gmv: 3920000000, orders: 31800, conversion: 5.4, fee: 8.8, roi: 3.9, growth: 14, margin: 28,
+          shopAds: 195000000, affiliateAds: 130000000, videoAds: 65000000, searchAds: 40000000,
+          impressions: 12800000, clicks: 410000, prevAdSpend: 405000000 },
+        { name: "Đồ Gia Dụng Sunhouse", category: "Home", platform: "TikTok Shop", gmv: 2760000000, orders: 18400, conversion: 4.9, fee: 9.7, roi: 3.2, growth: 9, margin: 24,
+          shopAds: 165000000, affiliateAds: 60000000, videoAds: 50000000, searchAds: 20000000,
+          impressions: 9100000, clicks: 248000, prevAdSpend: 270000000 },
+        { name: "Hasaki Beauty", category: "Beauty", platform: "Shopee", gmv: 3340000000, orders: 36900, conversion: 6.1, fee: 9.1, roi: 4.1, growth: 17, margin: 27,
+          shopAds: 155000000, affiliateAds: 95000000, videoAds: 60000000, searchAds: 30000000,
+          impressions: 11600000, clicks: 462000, prevAdSpend: 305000000 },
+        { name: "Biti's Hunter", category: "Fashion", platform: "Lazada", gmv: 1980000000, orders: 11900, conversion: 3.8, fee: 7.9, roi: 2.8, growth: 6, margin: 22,
+          shopAds: 110000000, affiliateAds: 75000000, videoAds: 50000000, searchAds: 20000000,
+          impressions: 7800000, clicks: 195000, prevAdSpend: 240000000 },
+        { name: "Anessa Việt Nam", category: "Beauty", platform: "TikTok Shop", gmv: 2540000000, orders: 20500, conversion: 5.9, fee: 10.7, roi: 3.7, growth: 19, margin: 29,
+          shopAds: 145000000, affiliateAds: 80000000, videoAds: 50000000, searchAds: 20000000,
+          impressions: 8400000, clicks: 305000, prevAdSpend: 240000000 }
       ],
       creators: [
         { name: "KOC Hà Linh", type: "KOC", category: "Beauty", platform: "TikTok Shop", followers: 2100000, views: 18600000, orders: 15200, gmv: 1420000000, conversion: 7.4, roi: 5.2, score: 94 },
@@ -1234,6 +1347,36 @@
 
     const isValidNumber = (value) => typeof value === "number" && Number.isFinite(value);
     const toNumber = (value) => isValidNumber(value) ? value : 0;
+
+    // Định nghĩa các kênh quảng cáo Brand đang chi tiền - dùng chung cho stacked bar, table và donut.
+    const adChannels = [
+      { key: "shopAds", label: "Shop Ads (sàn)", color: "#185FA5" },          // TikTok GMV Max / Shopee Ads / Lazada Sponsored
+      { key: "affiliateAds", label: "Affiliate/Creator", color: "#FFB84D" },  // Hoa hồng affiliate trả cho KOL/KOC
+      { key: "videoAds", label: "Video Ads (ngoài)", color: "#2E7D32" },      // Meta + Google + TikTok Ads external
+      { key: "searchAds", label: "Brand Search", color: "#9C27B0" }           // Search bảo vệ thương hiệu
+    ];
+
+    // Bổ sung các chỉ số ads dẫn xuất (totalAdSpend, ROAS, CIR, CAC, CTR, CPC, CPM, adSpendDelta).
+    // Đặt thành hàm riêng để cả KPI cards, bảng và biểu đồ đều dùng chung công thức.
+    function enrichBrand(brand) {
+      const totalAdSpend = adChannels.reduce((acc, channel) => acc + toNumber(brand[channel.key]), 0);
+      const gmv = toNumber(brand.gmv);
+      const orders = toNumber(brand.orders);
+      const impressions = toNumber(brand.impressions);
+      const clicks = toNumber(brand.clicks);
+      const prev = toNumber(brand.prevAdSpend);
+      return {
+        ...brand,
+        totalAdSpend,
+        roas: totalAdSpend ? gmv / totalAdSpend : 0,
+        cir: gmv ? totalAdSpend / gmv * 100 : 0,
+        cac: orders ? totalAdSpend / orders : 0,
+        ctr: impressions ? clicks / impressions * 100 : 0,
+        cpc: clicks ? totalAdSpend / clicks : 0,
+        cpm: impressions ? totalAdSpend / impressions * 1000 : 0,
+        adSpendDelta: prev ? (totalAdSpend - prev) / prev * 100 : 0
+      };
+    }
 
     const safeText = (value, fallback = "0") => {
       if (value === undefined || value === null) return fallback;
@@ -1526,25 +1669,112 @@
       `;
     }
 
+    // Vẽ stacked horizontal bar phân bổ ngân sách ads theo kênh cho từng brand.
+    // Mỗi brand 1 hàng, các segment chiều rộng theo % so với totalAdSpend của chính brand đó.
+    function adStackChart(enrichedBrands) {
+      if (!enrichedBrands.length) {
+        return `<div class="empty-state">Không có brand phù hợp với bộ lọc.</div>`;
+      }
+      const rows = enrichedBrands.map(brand => {
+        const total = brand.totalAdSpend || 1;
+        const segments = adChannels.map(channel => {
+          const value = toNumber(brand[channel.key]);
+          const width = (value / total) * 100;
+          return `<i class="ad-stack-seg" style="width:${width}%;background:${channel.color}" title="${channel.label}: ${formatVnd(value)} (${pct(width)})"></i>`;
+        }).join("");
+        const delta = brand.adSpendDelta;
+        const deltaText = delta >= 0
+          ? `<span class="delta-up">▲ ${delta.toFixed(1)}% so với kỳ trước</span>`
+          : `<span class="delta-down">▼ ${Math.abs(delta).toFixed(1)}% so với kỳ trước</span>`;
+        return `
+          <div class="ad-stack-row">
+            <div class="ad-stack-head">
+              <span class="ad-stack-name">${brand.name} · ${brand.platform}</span>
+              <span class="ad-stack-total">${formatVnd(brand.totalAdSpend)}</span>
+            </div>
+            <div class="ad-stack-track">${segments}</div>
+            <div class="ad-stack-meta">
+              <span>ROAS <strong>${ratio(brand.roas)}</strong></span>
+              <span>CIR <strong>${pct(brand.cir)}</strong></span>
+              <span>CAC <strong>${formatVnd(brand.cac)}</strong></span>
+              ${deltaText}
+            </div>
+          </div>
+        `;
+      }).join("");
+      const legend = `
+        <div class="channel-legend">
+          ${adChannels.map(channel => `
+            <div class="legend-row"><span class="dot" style="background:${channel.color}"></span><span>${channel.label}</span></div>
+          `).join("")}
+        </div>
+      `;
+      return `<div class="ad-stack">${rows}</div>${legend}`;
+    }
+
     function overview() {
       const records = allFilteredRecords();
       const orderRecords = [...data.brands, ...data.creators, ...data.lives].filter(matchesFilters);
       const brands = data.brands.filter(matchesFilters);
+      // Tính trước các chỉ số ads cho tất cả brand đang lọt qua bộ lọc.
+      // Dùng cho KPI ads, bảng Brand Performance, stacked bar và bảng chi tiết ads.
+      const enrichedBrands = brands.map(enrichBrand);
       const gmv = sum(records, "gmv");
       const orders = sum(orderRecords, "orders") + sum(data.skus.filter(matchesFilters), "sold");
       const conversion = avg(records.filter(item => item.conversion), "conversion");
       const roi = avg(records.filter(item => item.roi), "roi");
-      const rows = sortItems(brands).map(brand => `
+
+      // Aggregate ad spend cho 4 KPI dòng 2
+      const totalAdSpend = sum(enrichedBrands, "totalAdSpend");
+      const totalBrandOrders = sum(enrichedBrands, "orders") || 1;
+      const totalBrandGmv = sum(enrichedBrands, "gmv") || 1;
+      const aggRoas = totalAdSpend ? totalBrandGmv / totalAdSpend : 0;
+      const aggCir = totalAdSpend / totalBrandGmv * 100;
+      const aggCac = totalAdSpend / totalBrandOrders;
+      const prevTotal = sum(enrichedBrands, "prevAdSpend") || 1;
+      const adSpendDelta = (totalAdSpend - prevTotal) / prevTotal * 100;
+
+      // Sort brand table: dùng enriched để có cả các key mới (totalAdSpend, roas, cac, cir)
+      const sortedBrands = sortItems(enrichedBrands);
+      const rows = sortedBrands.map(brand => `
         <tr>
           <td><div class="name-cell"><span class="avatar">${initials(brand.name)}</span><div><strong>${brand.name}</strong><div class="subtext">${brand.category}</div></div></div></td>
           <td>${brand.platform}</td>
           <td class="mono">${formatVnd(brand.gmv)}</td>
           <td class="mono">${formatNumber(brand.orders)}</td>
           <td class="mono">${pct(brand.conversion)}</td>
-          <td class="mono">${ratio(brand.roi)}</td>
+          <td class="mono">${formatVnd(brand.totalAdSpend)}</td>
+          <td class="mono">${ratio(brand.roas)}</td>
+          <td class="mono">${formatVnd(brand.cac)}</td>
           <td>${badge(`+${brand.growth}%`, brand.growth >= 15 ? "good" : "warn")}</td>
         </tr>
       `);
+
+      // Bảng chi tiết chi phí quảng cáo: breakdown theo từng kênh + các chỉ số hiệu quả.
+      const adDetailRows = sortedBrands.map(brand => `
+        <tr>
+          <td><div class="name-cell"><span class="avatar">${initials(brand.name)}</span><div><strong>${brand.name}</strong><div class="subtext">${brand.platform}</div></div></div></td>
+          <td class="mono">${formatVnd(brand.shopAds)}</td>
+          <td class="mono">${formatVnd(brand.affiliateAds)}</td>
+          <td class="mono">${formatVnd(brand.videoAds)}</td>
+          <td class="mono">${formatVnd(brand.searchAds)}</td>
+          <td class="mono">${formatVnd(brand.totalAdSpend)}</td>
+          <td class="mono">${pct(brand.cir)}</td>
+          <td class="mono">${ratio(brand.roas)}</td>
+          <td class="mono">${formatVnd(brand.cac)}</td>
+          <td class="mono">${pct(brand.ctr)}</td>
+        </tr>
+      `);
+
+      // Bar chart so sánh ROAS giữa các brand - giúp CEO/CMO thấy ngay brand nào đang đốt tiền không hiệu quả.
+      // Cắt tên brand cho ngắn gọn để hiển thị bar label (giữ 12 ký tự + ... nếu dài).
+      const shortName = (name) => name.length > 12 ? name.slice(0, 11) + "…" : name;
+      const roasBarItems = sortedBrands.map(brand => ({ label: shortName(brand.name), score: Number(brand.roas.toFixed(1)) }));
+
+      const adDeltaNote = adSpendDelta >= 0
+        ? `Tăng ${adSpendDelta.toFixed(1)}% so với kỳ trước`
+        : `Giảm ${Math.abs(adSpendDelta).toFixed(1)}% so với kỳ trước`;
+
       return `
         ${kpi("GMV hợp nhất", compactVnd(gmv), "Tổng GMV từ Brand, Creator, Live và SKU", "₫")}
         ${kpi("Đơn hàng", formatNumber(orders), "Tổng đơn hàng và sản phẩm bán ra", "□")}
@@ -1566,9 +1796,40 @@
             sortableHeader("GMV", "gmv"),
             sortableHeader("Đơn", "orders"),
             sortableHeader("CR", "conversion"),
-            sortableHeader("ROI", "roi"),
+            sortableHeader("Ad Spend", "totalAdSpend"),
+            sortableHeader("ROAS", "roas"),
+            sortableHeader("CAC", "cac"),
             sortableHeader("Tăng trưởng", "growth")
           ], rows, "Không có brand phù hợp với bộ lọc.")}
+        </section>
+
+        ${kpi("Tổng Ad Spend", compactVnd(totalAdSpend), adDeltaNote, "💸")}
+        ${kpi("ROAS trung bình", ratio(aggRoas), "Doanh thu sinh ra trên 1₫ chi quảng cáo", "↗")}
+        ${kpi("CIR (Ad/GMV)", pct(aggCir), "Tỷ trọng chi phí ads trên GMV", "%")}
+        ${kpi("CAC trung bình", formatVnd(aggCac), "Chi phí ads để có 1 đơn hàng", "◎")}
+
+        <section class="panel wide">
+          <div class="panel-head"><div><h2>Chi phí quảng cáo theo kênh</h2><p class="panel-copy">Phân bổ ngân sách ads giữa Shop Ads (sàn), Affiliate, Video Ads ngoài sàn và Brand Search. Hover từng đoạn để xem chi tiết.</p></div>${badge("Cập nhật theo bộ lọc", "info")}</div>
+          ${adStackChart(sortedBrands)}
+        </section>
+        <section class="panel side">
+          <div class="panel-head"><div><h2>ROAS so sánh giữa Brand</h2><p class="panel-copy">Brand nào đang chi ads hiệu quả nhất.</p></div></div>
+          ${barChart(roasBarItems, "score")}
+        </section>
+        <section class="panel full">
+          <div class="panel-head"><div><h2>Chi tiết chi phí quảng cáo &amp; hiệu quả trên sàn</h2><p class="panel-copy">Breakdown ads từng kênh + chỉ số hiệu quả (CIR, ROAS, CAC, CTR). Bấm tiêu đề cột để sắp xếp.</p></div></div>
+          ${table([
+            sortableHeader("Brand", "name"),
+            sortableHeader("Shop Ads", "shopAds"),
+            sortableHeader("Affiliate", "affiliateAds"),
+            sortableHeader("Video Ads", "videoAds"),
+            sortableHeader("Search", "searchAds"),
+            sortableHeader("Tổng Ads", "totalAdSpend"),
+            sortableHeader("CIR", "cir"),
+            sortableHeader("ROAS", "roas"),
+            sortableHeader("CAC", "cac"),
+            sortableHeader("CTR", "ctr")
+          ], adDetailRows, "Không có dữ liệu ads phù hợp với bộ lọc.")}
         </section>
       `;
     }
